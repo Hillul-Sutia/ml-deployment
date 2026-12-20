@@ -46,7 +46,39 @@ uv run python main.py
 
 `--locked` rejects a missing or outdated lockfile rather than changing it. After intentionally editing project configuration, use plain `uv sync` to update the lockfile and environment.
 
-The current entry script prints a greeting. The source files provide a starting structure; training and prediction still need to be implemented.
+The current entry script runs data ingestion, data transformation, and model training, then prints the model's R² score.
+
+### Windows path-length error and the shorter environment
+
+Running `python main.py` from the original `.venv` failed while importing scikit-learn:
+
+```text
+ImportError: DLL load failed while importing _check_build: The filename or extension is too long.
+```
+
+The project sits inside a deeply nested directory. Inside its `.venv`, the full path to scikit-learn's `_check_build.cp38-win_amd64.pyd` was 251 characters long. This compiled Python extension failed to load. The subsequent message suggesting that scikit-learn was not built correctly was a generic diagnostic; it did not establish that rebuilding the package was necessary.
+
+The Windows `LongPathsEnabled` registry setting was checked and was already `1`. Long-path support does not remove every application or DLL-loading limitation; applications must also support the relevant behavior. See [Microsoft's long-path documentation](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation).
+
+To shorten the paths used by installed packages, use a virtual environment at `C:\Users\ASUS\.venvs\mine` while keeping the source code in its existing directory. Run these commands from the project root in PowerShell:
+
+```powershell
+$env:UV_PROJECT_ENVIRONMENT = "$env:USERPROFILE\.venvs\mine"
+uv sync --locked
+uv run python -c "import sklearn; print(sklearn.__version__)"
+uv run python main.py
+```
+
+| Command | What it does |
+| --- | --- |
+| `$env:UV_PROJECT_ENVIRONMENT = "$env:USERPROFILE\.venvs\mine"` | Sets the environment location uv uses for project commands in this PowerShell session. `$env:USERPROFILE` expands to the current user's home directory, such as `C:\Users\ASUS`. This assignment only selects the path; it does not create, move, or activate an environment. |
+| `uv sync --locked` | Creates the selected environment if needed and synchronizes the project's dependencies and editable project installation using `uv.lock`. It fails if the lockfile is missing or needs updating, rather than rewriting it. |
+| `uv run python -c "import sklearn; print(sklearn.__version__)"` | Runs a short Python command in the selected environment. Successfully importing scikit-learn and printing its version verifies that this import works there. It does not verify the entire training pipeline. |
+| `uv run python main.py` | Runs the project's entry script with Python and dependencies from the selected environment. |
+
+Set `UV_PROJECT_ENVIRONMENT` again in each new PowerShell session before running uv project commands. Without it, uv normally returns to using the project's local `.venv`. These commands leave the original `.venv` in place and do not change which interpreter a bare `python` command or an IDE uses. Use `uv run` for the selected environment, and select its `Scripts\python.exe` separately in your IDE if needed. If the old `.venv` is activated, run `deactivate` before this sequence to avoid an environment mismatch warning.
+
+This workaround was chosen to reduce package paths without moving the source tree or changing system settings. The commands above provide the import check and application run needed to validate the new environment; the original failure alone does not confirm that the full pipeline succeeds.
 
 ## Command order when starting from an empty folder
 
