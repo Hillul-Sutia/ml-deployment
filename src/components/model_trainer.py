@@ -25,6 +25,7 @@ from src.logger import logging
 class ModelTrainer:
     def __init__(self,trainer_config : ModelTrainerConfig) -> None:
         self.trainer_config = trainer_config
+        os.makedirs(self.trainer_config.pipeline_config.final_models_dir_path, exist_ok=True)
 
     def initiate_model_trainer(self, train_array, test_array):
         try:
@@ -88,7 +89,12 @@ class ModelTrainer:
             logging.info(f"Best model found on both training and testing dataset : {best_model_name}, r2_score :{best_model_score}")
 
             save_object(
-                file_path= os.path.join(self.trainer_config.model_trainer_dir_path,best_model_name),
+                file_path= os.path.join(self.trainer_config.model_trainer_dir_path,'model.pkl'),
+                obj = best_model_obj
+            )
+
+            save_object(
+                file_path = os.path.join(self.trainer_config.pipeline_config.final_models_dir_path,'model.pkl'),
                 obj = best_model_obj
             )
 

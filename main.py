@@ -7,6 +7,8 @@ from src.entity.config_entity import (
 )
 
 if __name__ == "__main__":
+
+    
     pipeline_config_obj = PipelineConfig()
 
     ingestion_config = DataIngestionConfig(pipeline_config=pipeline_config_obj)

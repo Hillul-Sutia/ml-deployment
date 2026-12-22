@@ -1,0 +1,90 @@
+<html>
+    <body>
+        <div class = 'login'>
+            <h1>
+                Student Exam Perfromance Indicator
+            </h1>
+            <form action="{{ url_for('predict_datapoint' )}}" method = 'post'>
+                <h1>
+                    <legend>Student Exam Performance Prediction</legend>
+                </h1>
+
+                <!-- gender -->
+                <div class = 'mb-3'>
+                    <label class = 'form-label'>Gender</label>
+                    <select class= 'form-control' name="gender" placeholder="Enter your Gender" required>
+                        <option class="placeholder" selected disable value="">Select your Gender</option>
+                        
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+
+                <!-- Race or ethnicity -->
+                <div class="mb-3">
+                    <label class="form-label">Race or Ethnicity</label>
+                    <select class='form-control' name="ethnicity" placeholder="Enter your Ethnicity">
+                        <option class="placeholder" selected disable value="">Select your Enthinicity</option>
+                        
+                        <option value="group A">Group A</option>
+                        <option value="group B">Group B</option>
+                        <option value="group C">Group C</option>
+                        <option value="group D">Group D</option>
+                        <option value="group E">Group E</option>
+                    </select>
+                </div>
+
+                <!-- parental level of education-->
+                <div class="mb-3">
+                    <label class="form-label">Parental level of Education</label>
+                    <select class="form-control" name="parental_level_of_education" placeholder="Enter your Parent Education" required>
+                        <option class="placeholder" selected disable value="">Parental level of Education</option>
+                        <option value="associate's degree">associate's degree</option>
+                        <option value="bachelor's degree">bachelor's degree</option>
+                        <option value="high school">high school</option>
+                        <option value="master's degree">master's degree</option>
+                        <option value="some college">some college</option>
+                        <option value="some high school">some high school</option>
+                    </select>
+                </div>
+
+                <!-- lunch type -->
+                <div class="mb-3">
+                    <label class="form-label">Lunch Type</label>
+                    <select name="lunch" class="form-control" placeholder="'Enter your Lunch" required>
+                        <option value="free/reduced">free/reduced</option>
+                        <option value="standard">standard</option>
+                    </select>
+                </div>
+
+                <!-- test preparation course-->
+                <div>
+                    <label class="form-label">Test preparation course</label>
+                    <select class="form-control" name="test_preparation_course" placeholder='Course completed' required>
+                        <option class='placeholder' selected disabled value="">Select Test_course</option>
+                        <option value="none">none</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                
+                <!-- writing score -->
+                <div class="mb-3">
+                    <label class="form-label">Writing Score out of 100</label>
+                    <input class='form-control' type="number" name="writing_score" placeholder="Enter your Writing Score" min="0" max="100"/>
+                </div>
+
+                <!-- Reading score -->
+                <div class="mb-3">
+                    <label class="form-label">Reading Score out of 100</label>
+                    <input class="form-control" type="number" name = 'reading_score' placeholder="Enter your Reading score" min="0" max="100"/>
+                </div>
+                
+                <!-- submit button -->
+                <div class="mb-3">
+                    <input class="btn btn-primary" type="submit" value="Predict your Maths Score" required />
+                </div>
+            </form>
+            <h2>The prediction is {{ results }}</h2>
+        </div>
+    </body>
+</html>

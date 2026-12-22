@@ -20,6 +20,7 @@ class DataTransformation:
         self.data_transformation_config = transformation_config
 
         os.makedirs(self.data_transformation_config.data_transformation_dir_path, exist_ok=True)
+        os.makedirs(self.data_transformation_config.pipeline_config.final_models_dir_path,exist_ok=True)
 
     def get_data_transformer_object(self):
         '''
@@ -87,6 +88,11 @@ class DataTransformation:
 
             save_object(
                 file_path =self.data_transformation_config.preprocessor_obj_file_path,
+                obj = preprocessing_obj
+            )
+
+            save_object(
+                file_path = os.path.join(self.data_transformation_config.pipeline_config.final_models_dir_path,'preprocessor.pkl'),
                 obj = preprocessing_obj
             )
 
