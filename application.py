@@ -8,7 +8,7 @@ from src.pipeline.predict_pipeline import CustomData, PredictPipeline
 
 from src.pipeline.predict_pipeline import CustomData
 
-application = Flask(__name__)
+application = Flask( __name__ )
 app = application
 
 
